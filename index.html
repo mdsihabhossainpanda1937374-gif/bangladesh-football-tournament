@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangladesh Football Tournament</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071b16;color:white;font-family:Arial,sans-serif}
+header{background:#006a43;padding:22px 16px;text-align:center}
+.flag{font-size:42px}
+h1{font-size:24px;margin:8px 0}
+header p{margin:5px;color:#d8ffe9}
+.container{padding:16px;max-width:600px;margin:auto}
+h2{color:#36df91}
+.card{background:#123329;padding:16px;border-radius:14px;margin:14px 0}
+.card h3{margin-top:0;color:#5dffad}
+.tag{color:#ffd76a;font-size:13px}
+button{background:#00a968;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+input,select{width:100%;padding:13px;margin:8px 0 14px;border-radius:8px;border:1px solid #527565;background:#f5fff9;font-size:16px}
+label{color:#d6ffe8}
+footer{text-align:center;padding:25px;color:#9bbbad}
+</style>
+</head>
+<body>
+<header>
+<div class="flag">🇧🇩</div>
+<h1>বাংলাদেশ ফুটবল টুর্নামেন্ট</h1>
+<p>Bangladesh Football Tournament</p>
+</header>
+
+<div class="container">
+<h2>⚽ স্বাগতম!</h2>
+<p>ফুটবল খেলুন, টুর্নামেন্টে অংশ নিন এবং চ্যাম্পিয়ন হোন।</p>
+
+<h2>🏆 চলমান টুর্নামেন্ট</h2>
+<div class="card">
+<h3>বাংলাদেশ ফুটবল কাপ ২০২৬</h3>
+<p>দল: ১৬টি</p>
+<p>ফরম্যাট: নকআউট</p>
+<p class="tag">রেজিস্ট্রেশন চলছে</p>
+</div>
+
+<div class="card">
+<h3>গ্রামবাংলা ফুটবল লীগ</h3>
+<p>দল: ৮টি</p>
+<p>ফরম্যাট: লীগ</p>
+<p class="tag">শীঘ্রই শুরু হবে</p>
+</div>
+
+<h2>📝 দলের নাম জমা দিন</h2>
+<div class="card">
+<form id="teamForm">
+<label>দলের নাম</label>
+<input id="team" placeholder="আপনার দলের নাম লিখুন" required>
+
+<label>ক্যাপ্টেনের নাম</label>
+<input id="captain" placeholder="ক্যাপ্টেনের নাম লিখুন" required>
+
+<label>টুর্নামেন্ট নির্বাচন</label>
+<select id="tournament">
+<option>বাংলাদেশ ফুটবল কাপ ২০২৬</option>
+<option>গ্রামবাংলা ফুটবল লীগ</option>
+</select>
+
+<button type="submit">দল জমা দিন</button>
+</form>
+</div>
+
+<h2>📋 জমা দেওয়া দল</h2>
+<div class="card" id="teams">এখনো কোনো দল জমা পড়েনি।</div>
+</div>
+
+<footer>🇧🇩 Bangladesh Football Tournament<br>Made for Football Lovers</footer>
+
+<script>
+const form=document.getElementById('teamForm');
+const teams=document.getElementById('teams');
+form.addEventListener('submit',function(e){
+e.preventDefault();
+const name=document.getElementById('team').value;
+const captain=document.getElementById('captain').value;
+const tournament=document.getElementById('tournament').value;
+const item=document.createElement('p');
+item.textContent='⚽ '+name+' — ক্যাপ্টেন: '+captain+' ('+tournament+')';
+if(teams.textContent.includes('এখনো')){
+teams.textContent='';
+}
+teams.appendChild(item);
+form.reset();
+alert('দলের তথ্য এই ডেমো পেজে যোগ হয়েছে!');
+});
+</script>
+</body>
+  </html>
+  
